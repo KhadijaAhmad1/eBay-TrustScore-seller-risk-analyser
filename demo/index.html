@@ -345,24 +345,24 @@
   <ul class="nav-links">
     <li><a href="#demo">Demo</a></li>
     <li><a href="#how">How it works</a></li>
-    <li><a href="https://github.com/meeral/ebay-trustscore" target="_blank" class="gh-btn">⭐ GitHub</a></li>
+    <li><a href="https://github.com/KhadijaAhmad1/eBay-TrustScore-seller-risk-analyser" target="_blank" class="gh-btn">⭐ GitHub</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-tag"><div class="tag-dot"></div>OPEN SOURCE · UK FOCUSED · MULTI-AI</div>
+  <div class="hero-tag"><div class="tag-dot"></div>OPEN SOURCE · UK FOCUSED · OPTIONAL AI</div>
   <h1>Stop eBay scams<br><span class="hi">before</span> they stop<br><span class="hg">you</span></h1>
-  <p class="hero-sub">Real-time seller risk scoring with your choice of AI — Claude, GPT-4o, Gemini, or any OpenAI-compatible model. Plug in your key, get smarter summaries.</p>
+  <p class="hero-sub">Seller risk scoring on every eBay listing, from feedback, account age, delivery ratings and listing details. Add your own Claude, OpenAI, Gemini or local model key for a plain-English summary.</p>
   <div class="hero-ctas">
     <a href="#demo" class="btn-p">Try the demo →</a>
-    <a href="https://github.com/meeral/ebay-trustscore" target="_blank" class="btn-o">View on GitHub</a>
+    <a href="https://github.com/KhadijaAhmad1/eBay-TrustScore-seller-risk-analyser" target="_blank" class="btn-o">View on GitHub</a>
   </div>
 </section>
 
 <!-- STATS -->
 <div class="stats" style="position:relative;z-index:1;">
-  <div class="stat"><div class="stat-n">6</div><div class="stat-l">Risk signals</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Scored signals</div></div>
   <div class="stat"><div class="stat-n">4</div><div class="stat-l">AI providers</div></div>
   <div class="stat"><div class="stat-n">100</div><div class="stat-l">Point score</div></div>
   <div class="stat"><div class="stat-n">Free</div><div class="stat-l">Open source</div></div>
@@ -393,7 +393,7 @@
         <div class="field">
           <label class="lbl">Feedback count</label>
           <div class="sld-row">
-            <input type="range" id="slFeedbackCount" min="0" max="5000" step="10" value="2000">
+            <input type="range" id="slFeedbackCount" min="0" max="5000" step="1" value="2000">
             <span class="sld-v" id="valFeedbackCount">2,000</span>
           </div>
         </div>
@@ -407,31 +407,23 @@
         <div class="field">
           <label class="lbl">Account age (days)</label>
           <div class="sld-row">
-            <input type="range" id="slAccountAge" min="0" max="3650" step="10" value="730">
+            <input type="range" id="slAccountAge" min="0" max="3650" step="1" value="730">
             <span class="sld-v" id="valAccountAge">730d</span>
           </div>
         </div>
         <div class="field">
-          <label class="lbl">Price vs market (1.0 = fair)</label>
+          <label class="lbl">Delivery rating (dispatch &amp; postage, out of 5)</label>
           <div class="sld-row">
-            <input type="range" id="slPriceRatio" min="0.3" max="2.5" step="0.01" value="1.0">
-            <span class="sld-v" id="valPriceRatio">1.00×</span>
-          </div>
-        </div>
-        <div class="field">
-          <label class="lbl">Delivery complaint rate</label>
-          <div class="sld-row">
-            <input type="range" id="slDelivery" min="0" max="15" step="0.1" value="0.5">
-            <span class="sld-v" id="valDelivery">0.5%</span>
+            <input type="range" id="slDsr" min="3" max="5" step="0.1" value="4.9">
+            <span class="sld-v" id="valDsr">4.9</span>
           </div>
         </div>
         <div class="field">
           <label class="lbl">Listing issues</label>
           <div class="chk-group">
             <label class="chk-item"><input type="checkbox" id="chkNoReturns"> No returns policy</label>
-            <label class="chk-item"><input type="checkbox" id="chkStockPhotos"> Stock photos only</label>
+            <label class="chk-item"><input type="checkbox" id="chkBusiness"> Registered business seller</label>
             <label class="chk-item"><input type="checkbox" id="chkOverseas"> Ships from outside UK</label>
-            <label class="chk-item"><input type="checkbox" id="chkVague"> Vague description</label>
             <label class="chk-item"><input type="checkbox" id="chkHighQty"> High quantity (dropship)</label>
           </div>
         </div>
@@ -473,9 +465,9 @@
               <div class="cfg-field">
                 <label class="cfg-label">Model</label>
                 <select class="cfg-select" id="claudeModel">
-                  <option value="claude-sonnet-4-20250514">claude-sonnet-4 (recommended)</option>
-                  <option value="claude-haiku-4-5-20251001">claude-haiku-4-5 (faster)</option>
-                  <option value="claude-opus-4-20250514">claude-opus-4 (most capable)</option>
+                  <option value="claude-sonnet-5-5">claude-sonnet-5-5 (recommended)</option>
+                  <option value="claude-haiku-5-5">claude-haiku-5-5 (faster)</option>
+                  <option value="claude-opus-5-5">claude-opus-5-5 (most capable)</option>
                 </select>
               </div>
               <button class="save-cfg-btn" data-p="claude">Save & Use Claude</button>
@@ -497,10 +489,9 @@
               <div class="cfg-field">
                 <label class="cfg-label">Model</label>
                 <select class="cfg-select" id="openaiModel">
-                  <option value="gpt-4o">gpt-4o (recommended)</option>
-                  <option value="gpt-4o-mini">gpt-4o-mini (faster, cheaper)</option>
-                  <option value="gpt-4-turbo">gpt-4-turbo</option>
-                  <option value="o1-mini">o1-mini</option>
+                  <option value="gpt-5-mini">gpt-5-mini (recommended)</option>
+                  <option value="gpt-5">gpt-5</option>
+                  <option value="gpt-4.1-mini">gpt-4.1-mini</option>
                 </select>
               </div>
               <button class="save-cfg-btn" data-p="openai">Save & Use OpenAI</button>
@@ -522,9 +513,8 @@
               <div class="cfg-field">
                 <label class="cfg-label">Model</label>
                 <select class="cfg-select" id="geminiModel">
-                  <option value="gemini-2.0-flash">gemini-2.0-flash (recommended)</option>
-                  <option value="gemini-1.5-flash">gemini-1.5-flash</option>
-                  <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash (recommended)</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
                 </select>
               </div>
               <button class="save-cfg-btn" data-p="gemini">Save & Use Gemini</button>
@@ -613,14 +603,14 @@
 <section class="how" id="how">
   <div class="sec-tag">Architecture</div>
   <h2 class="sec-h">How TrustScore works</h2>
-  <p class="sec-sub">Six weighted signals scored by algorithm, explained by your AI of choice.</p>
+  <p class="sec-sub">Five weighted signals scored by rules, with an optional AI summary on top.</p>
   <div class="how-grid">
-    <div class="how-card"><div class="how-num">01 / FEEDBACK</div><div class="how-t">Volume & Rate</div><div class="how-d">Scores both count and positivity rate. Below 98% positive triggers weighted penalties matching eBay dispute research.</div></div>
-    <div class="how-card"><div class="how-num">02 / ACCOUNT</div><div class="how-t">Account Age</div><div class="how-d">New accounts under 90 days carry the highest fraud correlation. Graduated scoring from 0–15 pts.</div></div>
-    <div class="how-card"><div class="how-num">03 / PRICING</div><div class="how-t">Price Anomaly</div><div class="how-d">Bidirectional — overpriced flags exploitation, underpriced flags counterfeits. Compared against sold history.</div></div>
-    <div class="how-card"><div class="how-num">04 / LISTING</div><div class="how-t">Listing Quality</div><div class="how-d">Returns policy, photo authenticity, item location, description depth — composite of 5 sub-signals.</div></div>
-    <div class="how-card"><div class="how-num">05 / DELIVERY</div><div class="how-t">Delivery Record</div><div class="how-d">eBay detailed seller ratings on delivery — lagging but reliable post-purchase dispute predictor.</div></div>
-    <div class="how-card"><div class="how-num">06 / AI</div><div class="how-t">AI Risk Summary</div><div class="how-d">Plug in Claude, GPT-4o, Gemini, or any local model. Structured signal data sent as context; natural language explanation returned.</div></div>
+    <div class="how-card"><div class="how-num">01 / FEEDBACK</div><div class="how-t">Volume &amp; Rate</div><div class="how-d">Number of ratings (0–25 pts) and positive rate (0–30 pts). Rates below 98% are penalised and flagged.</div></div>
+    <div class="how-card"><div class="how-num">02 / ACCOUNT</div><div class="how-t">Account Age</div><div class="how-d">Read from the seller's profile page (0–20 pts). Accounts under 30 days are flagged as very new.</div></div>
+    <div class="how-card"><div class="how-num">03 / LISTING</div><div class="how-t">Listing Quality</div><div class="how-d">Returns policy, item location, very large quantities, and business-seller status (0–15 pts).</div></div>
+    <div class="how-card"><div class="how-num">04 / DELIVERY</div><div class="how-t">Delivery Record</div><div class="how-d">eBay's detailed seller ratings for postage speed and cost (0–10 pts).</div></div>
+    <div class="how-card"><div class="how-num">05 / CONFIDENCE</div><div class="how-t">Missing data</div><div class="how-d">If a signal cannot be read, it scores neutral and is marked as estimated, so gaps never fake a good or bad result.</div></div>
+    <div class="how-card"><div class="how-num">06 / AI</div><div class="how-t">Optional AI Summary</div><div class="how-d">Bring your own Claude, OpenAI, Gemini or local model key. The AI explains the report; it does not change the score.</div></div>
   </div>
 </section>
 
@@ -628,80 +618,38 @@
 <footer>
   <div class="f-brand">🛡 eBay TrustScore</div>
   <ul class="f-links">
-    <li><a href="https://github.com/meeral/ebay-trustscore">GitHub</a></li>
-    <li><a href="#">Privacy</a></li>
-    <li><a href="#">Chrome Store</a></li>
+    <li><a href="https://github.com/KhadijaAhmad1/eBay-TrustScore-seller-risk-analyser">GitHub</a></li>
   </ul>
 </footer>
 
+<script src="../extension/background/scoring-engine.js"></script>
 <script>
 // ════════════════════════════════════════════════════════
-// SCORING ENGINE
+// SCORING: uses the extension's own engine
+// (../extension/background/scoring-engine.js), so the demo and the
+// extension always produce the same score for the same inputs.
 // ════════════════════════════════════════════════════════
-function computeTrustScore(d) {
-  const flags = [], bd = {};
+function escapeHtml(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
-  let fv = 0;
-  if (d.feedbackCount >= 1000) fv=20; else if (d.feedbackCount>=500) fv=17;
-  else if (d.feedbackCount>=100) fv=13; else if (d.feedbackCount>=50) fv=9;
-  else if (d.feedbackCount>=10) fv=5;
-  else { fv=2; flags.push({type:'warning',msg:`Only ${d.feedbackCount} feedback ratings — new or low-volume seller`}); }
-  bd.feedbackVolume = {score:fv,max:20,label:'Feedback Volume'};
-
-  let fr=0;
-  if (d.feedbackPercent>=99.5) fr=25; else if (d.feedbackPercent>=99.0) fr=21;
-  else if (d.feedbackPercent>=98.0) fr=16; else if (d.feedbackPercent>=95.0) fr=10;
-  else if (d.feedbackPercent>=90.0) fr=5;
-  else { fr=0; flags.push({type:'danger',msg:`${d.feedbackPercent.toFixed(1)}% positive — well below eBay average of 98.5%`}); }
-  if (d.feedbackPercent<98&&d.feedbackPercent>=95) flags.push({type:'warning',msg:`${d.feedbackPercent.toFixed(1)}% positive — slightly below average`});
-  bd.feedbackRate = {score:fr,max:25,label:'Positive Rate'};
-
-  let aa=0;
-  if (d.accountAgeDays>=365*5) aa=15; else if (d.accountAgeDays>=365*2) aa=12;
-  else if (d.accountAgeDays>=365) aa=9; else if (d.accountAgeDays>=180) aa=6;
-  else if (d.accountAgeDays>=30) aa=3;
-  else { aa=0; flags.push({type:'danger',msg:`Account only ${d.accountAgeDays} days old — very new seller`}); }
-  if (d.accountAgeDays<180&&d.accountAgeDays>=30) flags.push({type:'warning',msg:'Seller account under 6 months old'});
-  bd.accountAge = {score:aa,max:15,label:'Account Age'};
-
-  let pr=0;
-  if (d.priceVsMarket<=1.05) pr=20; else if (d.priceVsMarket<=1.15) pr=16;
-  else if (d.priceVsMarket<=1.25) pr=10; else if (d.priceVsMarket<=1.50) pr=4;
-  else { pr=0; flags.push({type:'danger',msg:`Price is ${Math.round((d.priceVsMarket-1)*100)}% above recent sold listings`}); }
-  if (d.priceVsMarket<0.60) { pr=Math.min(pr,5); flags.push({type:'danger',msg:`Price is ${Math.round((1-d.priceVsMarket)*100)}% below market — possible counterfeit`}); }
-  else if (d.priceVsMarket<0.80) flags.push({type:'warning',msg:`Price is ${Math.round((1-d.priceVsMarket)*100)}% below typical — verify authenticity`});
-  bd.priceAnomaly = {score:pr,max:20,label:'Price Analysis'};
-
-  let lq=10;
-  if (d.noReturns)   { lq-=3; flags.push({type:'warning',msg:'Seller does not accept returns'}); }
-  if (d.stockPhotos) { lq-=2; flags.push({type:'warning',msg:'Listing uses only stock/generic photos'}); }
-  if (d.overseas)    { lq-=2; flags.push({type:'warning',msg:'Ships from outside UK — longer delivery, harder returns'}); }
-  if (d.vague)       { lq-=2; flags.push({type:'info',   msg:'Listing description is unusually short or vague'}); }
-  if (d.highQty)     { lq-=1; flags.push({type:'info',   msg:'Large quantity available — may be bulk/dropship'}); }
-  lq=Math.max(0,lq);
-  bd.listingQuality = {score:lq,max:10,label:'Listing Quality'};
-
-  let dv=10;
-  if (d.deliveryComplaintRate>5) { dv=0; flags.push({type:'danger',msg:`${d.deliveryComplaintRate.toFixed(1)}% delivery complaints — significantly above average`}); }
-  else if (d.deliveryComplaintRate>2) { dv=5; flags.push({type:'warning',msg:`${d.deliveryComplaintRate.toFixed(1)}% delivery complaints — above average`}); }
-  else if (d.deliveryComplaintRate>1) dv=8;
-  bd.deliveryComplaints = {score:dv,max:10,label:'Delivery Record'};
-
-  const total = Math.round(Object.values(bd).reduce((a,b)=>a+b.score,0));
-  let riskLevel,riskLabel;
-  if (total>=85){riskLevel='low';riskLabel='✓ Low Risk';}
-  else if (total>=65){riskLevel='medium';riskLabel='⚡ Moderate Risk';}
-  else if (total>=40){riskLevel='high';riskLabel='⚠ High Risk';}
-  else{riskLevel='critical';riskLabel='🚨 Very High Risk';}
-
-  const dc=flags.filter(f=>f.type==='danger').length;
-  const wc=flags.filter(f=>f.type==='warning').length;
-  let heuristicSummary='';
-  if (riskLevel==='low') heuristicSummary=`Strong seller — ${d.feedbackCount.toLocaleString()} reviews at ${d.feedbackPercent.toFixed(1)}% positive, established account, fair price.`;
-  else if (riskLevel==='medium') heuristicSummary=`Moderate risk. ${wc} warning${wc!==1?'s':''} detected. Review flags before purchasing.`;
-  else heuristicSummary=`${dc} critical signal${dc!==1?'s':''} detected. Strongly recommend checking alternatives.`;
-
-  return {score:total,riskLevel,riskLabel,heuristicSummary,flags,breakdown:bd};
+function scoreDemo(d){
+  const issues=[];
+  if(d.noReturns) issues.push('no_returns');
+  if(d.overseas)  issues.push('overseas_seller');
+  if(d.highQty)   issues.push('high_quantity');
+  const r=computeTrustScore({
+    feedbackCount:d.feedbackCount,
+    feedbackPercent:d.feedbackPercent, _feedbackPercentConfirmed:true,
+    accountAgeDays:d.accountAgeDays,   _accountAgeConfirmed:true,
+    starRatings:{dispatchTime:d.deliveryDsr, postage:d.deliveryDsr},
+    listingIssues:issues,
+    itemLocation:d.overseas?'Shenzhen, China':'Stoke-on-Trent, United Kingdom',
+    isBusiness:d.business,
+  });
+  const icons={low:'✓ ',medium:'⚡ ',high:'⚠ ',critical:'🚨 '};
+  r.riskLabel=(icons[r.riskLevel]||'')+r.riskLabel;
+  r.heuristicSummary=r.summary;
+  r.flags=r.flags.map(f=>({...f,msg:f.message}));
+  return r;
 }
 
 // ════════════════════════════════════════════════════════
@@ -724,15 +672,16 @@ function getConfig() {
 
 function buildPrompt(data, report) {
   const flagList = report.flags.map(f=>`- [${f.type.toUpperCase()}] ${f.msg}`).join('\n');
-  const bdList = Object.values(report.breakdown).map(b=>`- ${b.label}: ${b.score}/${b.max}`).join('\n');
+  const bdList = Object.values(report.breakdown).filter(Boolean).map(b=>`- ${b.label}: ${b.score}/${b.max}`).join('\n');
   return `You are an eBay buyer safety assistant. Analyse this seller risk report and provide a clear, plain-English summary in 2-3 sentences. Be direct and practical. Do not use markdown or bullet points — just flowing prose.
 
 SELLER DATA:
 - Feedback count: ${data.feedbackCount.toLocaleString()}
 - Positive feedback rate: ${data.feedbackPercent.toFixed(1)}%
 - Account age: ${data.accountAgeDays} days
-- Price vs market: ${data.priceVsMarket.toFixed(2)}× (1.0 = fair)
-- Delivery complaint rate: ${data.deliveryComplaintRate.toFixed(1)}%
+- Delivery rating (dispatch and postage): ${data.deliveryDsr.toFixed(1)} / 5
+- Business seller: ${data.business?'yes':'no'}
+- Price: not compared with market prices
 
 RISK SCORE: ${report.score}/100 (${report.riskLabel})
 
@@ -752,9 +701,10 @@ async function callClaude(prompt, cfg) {
       'Content-Type': 'application/json',
       'x-api-key': cfg.claudeKey,
       'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true',
     },
     body: JSON.stringify({
-      model: cfg.claudeModel || 'claude-sonnet-4-20250514',
+      model: cfg.claudeModel || 'claude-sonnet-5-5',
       max_tokens: 300,
       messages: [{ role: 'user', content: prompt }]
     })
@@ -775,8 +725,8 @@ async function callOpenAI(prompt, cfg) {
       'Authorization': `Bearer ${cfg.openaiKey}`
     },
     body: JSON.stringify({
-      model: cfg.openaiModel || 'gpt-4o',
-      max_tokens: 300,
+      model: cfg.openaiModel || 'gpt-5-mini',
+      max_completion_tokens: 1200,
       messages: [{ role: 'user', content: prompt }]
     })
   });
@@ -789,14 +739,14 @@ async function callOpenAI(prompt, cfg) {
 }
 
 async function callGemini(prompt, cfg) {
-  const model = cfg.geminiModel || 'gemini-2.0-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${cfg.geminiKey}`;
+  const model = cfg.geminiModel || 'gemini-2.5-flash';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.geminiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { maxOutputTokens: 300 }
+      generationConfig: { maxOutputTokens: 1024 }
     })
   });
   if (!res.ok) {
@@ -861,7 +811,7 @@ async function getAISummary(data, report) {
     }, 12);
 
   } catch (err) {
-    body.innerHTML = `<div class="ai-error">⚠ API error: ${err.message}<br><span style="opacity:.6;font-size:10px">Check your API key and model name. CORS may block some providers from the browser — use a local proxy or backend for production.</span></div>`;
+    body.innerHTML = `<div class="ai-error">⚠ API error: ${escapeHtml(err.message)}<br><span style="opacity:.6;font-size:10px">Check your API key and model name. CORS may block some providers from the browser — use a local proxy or backend for production.</span></div>`;
   }
 }
 
@@ -872,17 +822,16 @@ const sliders = {
   feedbackCount: {el:document.getElementById('slFeedbackCount'),val:document.getElementById('valFeedbackCount'),fmt:v=>Number(v).toLocaleString()},
   feedbackPct:   {el:document.getElementById('slFeedbackPct'),  val:document.getElementById('valFeedbackPct'),  fmt:v=>parseFloat(v).toFixed(1)+'%'},
   accountAge:    {el:document.getElementById('slAccountAge'),   val:document.getElementById('valAccountAge'),   fmt:v=>v+'d'},
-  priceRatio:    {el:document.getElementById('slPriceRatio'),   val:document.getElementById('valPriceRatio'),   fmt:v=>parseFloat(v).toFixed(2)+'×'},
-  delivery:      {el:document.getElementById('slDelivery'),     val:document.getElementById('valDelivery'),     fmt:v=>parseFloat(v).toFixed(1)+'%'},
+  dsr:           {el:document.getElementById('slDsr'),          val:document.getElementById('valDsr'),          fmt:v=>parseFloat(v).toFixed(1)},
 };
 Object.values(sliders).forEach(({el,val,fmt})=>el.addEventListener('input',()=>{val.textContent=fmt(el.value);}));
 
 // Scenarios
 const scenarios = {
-  trusted:    {feedbackCount:2500,feedbackPct:99.8,accountAge:1825,priceRatio:1.02,delivery:0.3, noReturns:false,stockPhotos:false,overseas:false,vague:false,highQty:false},
-  newbie:     {feedbackCount:8,   feedbackPct:98.0,accountAge:45,  priceRatio:1.1, delivery:1.2, noReturns:false,stockPhotos:true, overseas:false,vague:true, highQty:false},
-  suspicious: {feedbackCount:320, feedbackPct:96.5,accountAge:200, priceRatio:0.62,delivery:3.5, noReturns:true, stockPhotos:true, overseas:true, vague:false,highQty:true },
-  scam:       {feedbackCount:3,   feedbackPct:85.0,accountAge:12,  priceRatio:0.35,delivery:8.0, noReturns:true, stockPhotos:true, overseas:true, vague:true, highQty:true },
+  trusted:    {feedbackCount:2500,feedbackPct:99.8,accountAge:1825,dsr:5.0,noReturns:false,business:true, overseas:false,highQty:false},
+  newbie:     {feedbackCount:8,   feedbackPct:100, accountAge:45,  dsr:4.8,noReturns:false,business:false,overseas:false,highQty:false},
+  suspicious: {feedbackCount:320, feedbackPct:96.5,accountAge:200, dsr:4.5,noReturns:true, business:false,overseas:true, highQty:true },
+  scam:       {feedbackCount:3,   feedbackPct:85.0,accountAge:12,  dsr:3.8,noReturns:true, business:false,overseas:true, highQty:true },
 };
 
 document.querySelectorAll('.pill[data-scenario]').forEach(btn=>{
@@ -893,12 +842,10 @@ document.querySelectorAll('.pill[data-scenario]').forEach(btn=>{
     sliders.feedbackCount.el.value=s.feedbackCount; sliders.feedbackCount.val.textContent=Number(s.feedbackCount).toLocaleString();
     sliders.feedbackPct.el.value=s.feedbackPct;     sliders.feedbackPct.val.textContent=s.feedbackPct.toFixed(1)+'%';
     sliders.accountAge.el.value=s.accountAge;       sliders.accountAge.val.textContent=s.accountAge+'d';
-    sliders.priceRatio.el.value=s.priceRatio;       sliders.priceRatio.val.textContent=s.priceRatio.toFixed(2)+'×';
-    sliders.delivery.el.value=s.delivery;           sliders.delivery.val.textContent=s.delivery.toFixed(1)+'%';
+    sliders.dsr.el.value=s.dsr;                     sliders.dsr.val.textContent=s.dsr.toFixed(1);
     document.getElementById('chkNoReturns').checked=s.noReturns;
-    document.getElementById('chkStockPhotos').checked=s.stockPhotos;
+    document.getElementById('chkBusiness').checked=s.business;
     document.getElementById('chkOverseas').checked=s.overseas;
-    document.getElementById('chkVague').checked=s.vague;
     document.getElementById('chkHighQty').checked=s.highQty;
     runAnalysis();
   });
@@ -973,16 +920,14 @@ async function runAnalysis(){
     feedbackCount:parseInt(sliders.feedbackCount.el.value),
     feedbackPercent:parseFloat(sliders.feedbackPct.el.value),
     accountAgeDays:parseInt(sliders.accountAge.el.value),
-    priceVsMarket:parseFloat(sliders.priceRatio.el.value),
-    deliveryComplaintRate:parseFloat(sliders.delivery.el.value),
+    deliveryDsr:parseFloat(sliders.dsr.el.value),
     noReturns:document.getElementById('chkNoReturns').checked,
-    stockPhotos:document.getElementById('chkStockPhotos').checked,
+    business:document.getElementById('chkBusiness').checked,
     overseas:document.getElementById('chkOverseas').checked,
-    vague:document.getElementById('chkVague').checked,
     highQty:document.getElementById('chkHighQty').checked,
   };
 
-  const report=computeTrustScore(data);
+  const report=scoreDemo(data);
 
   // Render score ring
   const C=2*Math.PI*46;
@@ -1022,12 +967,12 @@ async function runAnalysis(){
   // Breakdown
   const grid=document.getElementById('bdGrid');
   grid.innerHTML='';
-  Object.values(report.breakdown).forEach(item=>{
+  Object.values(report.breakdown).filter(Boolean).forEach(item=>{
     const pct=Math.round((item.score/item.max)*100);
     const fc=pct>=75?'#10b981':pct>=50?'#f59e0b':'#ef4444';
     const row=document.createElement('div');
     row.className='bd-row';
-    row.innerHTML=`<span class="bd-lbl">${item.label}</span><div class="bd-track"><div class="bd-fill" style="background:${fc}" data-w="${pct}%"></div></div><span class="bd-pts">${item.score}/${item.max}</span>`;
+    row.innerHTML=`<span class="bd-lbl">${escapeHtml(item.label)}</span><div class="bd-track"><div class="bd-fill" style="background:${fc}" data-w="${pct}%"></div></div><span class="bd-pts">${item.score}/${item.max}</span>`;
     grid.appendChild(row);
   });
   setTimeout(()=>grid.querySelectorAll('.bd-fill').forEach(el=>el.style.width=el.dataset.w),100);
@@ -1036,7 +981,7 @@ async function runAnalysis(){
   const fc=document.getElementById('flagsContainer');
   fc.innerHTML=report.flags.length===0
     ?'<div class="no-flags">✓ No risk flags detected — looks clean!</div>'
-    :report.flags.map(f=>`<div class="flag-c ${f.type}"><span>${f.type==='danger'?'⚠':f.type==='warning'?'●':'ℹ'}</span><span>${f.msg}</span></div>`).join('');
+    :report.flags.map(f=>`<div class="flag-c ${f.type}"><span>${f.type==='danger'?'⚠':f.type==='warning'?'●':'ℹ'}</span><span>${escapeHtml(f.msg)}</span></div>`).join('');
 }
 
 function animateNum(el,from,to,dur){

@@ -1,0 +1,18 @@
+{
+  "name": "ebay-trustscore",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Chrome extension that scores eBay seller risk on listing pages",
+  "license": "MIT",
+  "author": "Khadija Ahmad",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KhadijaAhmad1/eBay-TrustScore-seller-risk-analyser.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

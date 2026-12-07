@@ -1,61 +1,118 @@
-# Scoring Methodology
+# Scoring methodology
 
-## Overview
+TrustScore adds up five independently scored signals into one score from 0 to 100. The code is in [`extension/background/scoring-engine.js`](../extension/background/scoring-engine.js) and the behaviour described here is covered by [`tests/scoring-engine.test.js`](../tests/scoring-engine.test.js).
 
-eBay TrustScore uses a **weighted multi-signal scoring system** to produce a single 0–100 risk score. Each signal is scored independently, then summed. This document explains the rationale behind each weight.
-
----
-
-## Signal Weights
-
-### Why these weights?
-
-The weights reflect the **empirical correlation** of each signal with buyer dispute outcomes, based on published eBay seller performance research and consumer protection reports.
-
-| Signal | Weight | Rationale |
-|--------|--------|-----------|
-| Positive Feedback Rate | 25 | Strongest predictor — sellers below 98% have 3× higher dispute rates |
-| Feedback Volume | 20 | Low volume = insufficient data; new sellers pose higher unknown risk |
-| Price Anomaly | 20 | Both overpricing (exploitation) and underpricing (counterfeit signal) matter |
-| Account Age | 15 | Fraud accounts are typically <90 days old |
-| Listing Quality | 10 | Composite of 5 sub-signals; no single listing issue is decisive alone |
-| Delivery Record | 10 | eBay's detailed seller ratings are a lagging but reliable indicator |
+The thresholds are **hand-set heuristics** based on how eBay presents seller quality (eBay's own "Top Rated" standards, the typical positive-feedback rate, detailed seller ratings). They have not been fitted to dispute or fraud data. Treat the score as a structured checklist, not a probability.
 
 ---
 
-## Price Anomaly Logic
+## Principle: only penalise what was actually read
 
-Price comparison is bidirectional — we flag in both directions:
+eBay's page layout changes often, so scraping sometimes fails. A signal that couldn't be read:
 
-```
-priceRatio = listingPrice / marketMedianPrice
+- gets a **neutral** score (about half its maximum), not zero and not full marks
+- is marked `confirmed: false` and shown as `~ estimated` in the overlay
+- never creates a warning flag
 
-< 0.60  → danger  (>40% below market — counterfeit / damaged goods signal)
-0.60–0.80 → warning (suspicious underpricing)
-0.80–1.05 → safe    (within normal variance)
-1.05–1.15 → info    (slightly above market)
-1.15–1.25 → warning (notably overpriced)
-1.25–1.50 → warning (significantly overpriced)
-> 1.50  → danger  (>50% above market — exploitation signal)
-```
-
-The market median is derived from eBay's sold listings (completed auctions) for the same item, ideally filtered to the same condition (new/used).
+When three or more signals are unconfirmed, the report adds an info flag. When two or fewer signals are confirmed, the summary says the score is provisional.
 
 ---
 
-## Non-linear Capping
+## Signals
 
-Scores are bounded per signal. A seller cannot "overperform" on one signal to hide failures on another:
+### 1. Feedback volume (25 points)
 
-- Each signal contributes at most its stated max points
-- Critical flags reduce the signal score to 0 (not negative)
-- The minimum possible total score is ~2 (new account, 0 feedback, dangerous price, all listing issues)
+| Ratings | Points |
+|--------:|-------:|
+| 1,000+ | 25 |
+| 500–999 | 21 |
+| 100–499 | 16 |
+| 50–99 | 10 |
+| 10–49 | 6 |
+| 0–9 | 2, plus a warning |
+| not found | 12 (neutral) |
+
+A small number of ratings is not bad in itself, but it gives buyers less evidence to go on.
+
+### 2. Positive feedback rate (30 points)
+
+| Positive | Points | Flag |
+|---------:|-------:|------|
+| 99.5%+ | 30 | |
+| 99.0–99.4% | 26 | |
+| 98.0–98.9% | 20 | |
+| 95.0–97.9% | 12 | warning |
+| 90.0–94.9% | 6 | warning |
+| under 90% | 0 | danger |
+| not found | 15 (neutral) | |
+
+This has the highest weight because it is the most direct record of how past buyers were treated. Most established sellers sit above 98%, so small drops below that matter.
+
+### 3. Account age (20 points)
+
+Read from "Member since" on the seller's profile page.
+
+| Age | Points | Flag |
+|-----|-------:|------|
+| 5+ years | 20 | |
+| 2–5 years | 16 | |
+| 1–2 years | 12 | |
+| 6–12 months | 8 | |
+| 30 days–6 months | 4 | warning |
+| under 30 days | 0 | danger |
+| unknown, under 10 ratings | 4 | (already flagged under volume) |
+| unknown | 10 (neutral) | |
+
+Newly created accounts are a common feature of scam listings. An account with only a year ("Member since 2019") is dated to mid-year.
+
+### 4. Listing quality (15 points)
+
+Starts at 15, then:
+
+| Condition | Change |
+|-----------|-------:|
+| No returns accepted | −4, warning |
+| Item location names a country other than the UK | −3, warning |
+| More than 50 available | −2, info |
+| Registered business seller | +2 (capped at 15) |
+
+Business sellers on eBay UK have to meet consumer-law duties, such as the right to cancel, which partly offsets other listing issues. A town or county with no country, such as "Stoke-on-Trent", is not treated as overseas (see [`location.js`](../extension/content/location.js)).
+
+### 5. Delivery record (10 points)
+
+Uses the average of eBay's detailed seller ratings for **postage speed** and **postage cost**, out of 5:
+
+| Average | Points | Flag |
+|--------:|-------:|------|
+| 4.9+ | 10 | |
+| 4.8 | 8 | |
+| 4.6–4.7 | 6 | |
+| 4.4–4.5 | 3 | warning |
+| under 4.4 | 0 | danger |
+
+If those ratings aren't available, the score falls back to a rough estimate from the positive-feedback rate (8, 5 or 2 points), marked as unconfirmed.
+
+### Price: not scored
+
+A fair price check needs sold-listing prices for the same item and condition. That data comes from eBay's Marketplace Insights API, which needs an approved API key and OAuth, so the extension doesn't score price. `breakdown.priceAnomaly` is `null` and the overlay says that price isn't scored. Adding it is the first item on the roadmap.
 
 ---
 
-## Planned Enhancements
+## Risk bands
 
-1. **Bayesian updating** — weight signals differently based on item category (electronics vs clothing have different fraud profiles)
-2. **NLP flag extraction** — analyse text of recent negative feedback to surface specific complaint patterns
-3. **Image analysis** — detect stock photo usage vs authentic seller photos using computer vision
-4. **Cross-seller pattern matching** — detect same-entity sellers operating multiple accounts
+| Score | Level |
+|------:|-------|
+| 85–100 | Low |
+| 65–84 | Moderate |
+| 40–64 | High |
+| 0–39 | Very high |
+
+A seller with every signal confirmed at the top band scores 100. If nothing at all can be read, the neutral scores add up to 60, which lands in the high-risk band, and the summary says the score is provisional. That's deliberate: with no evidence either way, the extension asks for caution rather than reassuring the buyer.
+
+---
+
+## Possible improvements
+
+1. **Category weights:** fraud patterns differ between, for example, electronics and clothing.
+2. **Negative feedback text:** pull out recurring complaints (not as described, never arrived).
+3. **Calibration:** if labelled outcomes became available (for example, from buyers who report problems), fit the thresholds to data instead of setting them by hand.

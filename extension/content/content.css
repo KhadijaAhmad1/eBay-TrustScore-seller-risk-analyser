@@ -240,3 +240,13 @@
 
 .ts-star-label { color: #6b7280; }
 .ts-star-val   { font-weight: 700; font-family: monospace; }
+
+/* ── v5 additions ── */
+.ts-est { opacity: .55; font-size: 10px; cursor: help; }
+
+.ts-note {
+  font-size: 10px;
+  color: #9ca3af;
+  margin: -4px 0 8px;
+  font-style: italic;
+}

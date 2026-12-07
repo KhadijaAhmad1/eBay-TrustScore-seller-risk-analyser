@@ -1,11 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "eBay TrustScore — Seller Risk Analyser",
-  "version": "1.1.0",
-  "description": "AI-powered seller risk scoring, scam detection, and price analysis for eBay UK buyers.",
+  "name": "eBay TrustScore: Seller Risk Analyser",
+  "version": "1.2.0",
+  "description": "Scores eBay seller risk on listing pages from feedback, account age, delivery ratings and listing details. Optional AI summaries.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
-    "activeTab",
     "scripting",
     "tabs"
   ],
@@ -13,19 +18,32 @@
     "https://www.ebay.co.uk/*",
     "https://www.ebay.com/*"
   ],
+  "optional_host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*/*"
+  ],
   "background": {
     "service_worker": "background/service_worker.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://www.ebay.co.uk/*", "https://www.ebay.com/*"],
-      "js": ["content/content.js"],
+      "matches": ["https://www.ebay.co.uk/itm/*", "https://www.ebay.com/itm/*"],
+      "js": ["content/location.js", "content/content.js"],
       "css": ["content/content.css"],
       "run_at": "document_idle"
     }
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "eBay TrustScore"
+    "default_title": "eBay TrustScore",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   }
 }
